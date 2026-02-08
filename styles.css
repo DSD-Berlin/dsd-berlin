@@ -1,0 +1,221 @@
+/* DSD Berlin – seriös & modern (Farben aus Logo) */
+:root{
+  --bg:#0b0f1c;
+  --text:#e9eef7;
+  --muted:#aab4bb;
+  --line:#222a44;
+  --accent:#f0d767;
+  --accent2:#cfd6dc;
+  --radius:18px;
+  --shadow: 0 22px 70px rgba(0,0,0,.38);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(1200px 800px at 15% 0%, rgba(240,215,103,.12), transparent 60%),
+    radial-gradient(1200px 800px at 85% 10%, rgba(207,214,220,.10), transparent 60%),
+    var(--bg);
+  line-height:1.55;
+}
+a{color:inherit}
+.container{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* Header */
+.site-header{
+  position:sticky; top:0; z-index:50;
+  backdrop-filter: blur(10px);
+  background: rgba(11,15,28,.72);
+  border-bottom:1px solid rgba(34,42,68,.7);
+}
+.nav{display:flex; align-items:center; justify-content:space-between; padding:14px 0; gap:16px}
+.brand{display:flex; align-items:center; gap:12px; text-decoration:none; min-width:240px}
+.brand__logo{
+  width:44px;height:44px;border-radius:12px;object-fit:cover;
+  border:1px solid rgba(34,42,68,.9);
+  box-shadow:0 10px 30px rgba(0,0,0,.25);
+  background:#0b0f1c;
+}
+.brand__text{display:grid; line-height:1.15}
+.brand__name{font-weight:900; letter-spacing:.01em}
+.brand__sub{color:var(--muted); font-size:.92rem; margin-top:2px}
+
+.nav__links{display:flex;gap:16px;align-items:center}
+.nav__links a{opacity:.92;text-decoration:none}
+.nav__links a:hover{opacity:1}
+.nav__toggle{
+  display:none;
+  padding:10px 12px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background: rgba(255,255,255,.03);
+  color: var(--text);
+  white-space:nowrap;
+}
+
+/* Hero */
+.hero{padding:64px 0 20px}
+.hero__grid{display:grid; grid-template-columns:1.25fr .9fr; gap:22px; align-items:stretch}
+.kicker{color:var(--accent); font-weight:800; letter-spacing:.06em; text-transform:uppercase; font-size:.84rem}
+h1{font-size: clamp(2rem, 4vw, 3.05rem); line-height:1.12; margin:.2rem 0 .8rem}
+.lead{color:var(--muted); font-size:1.05rem; max-width:62ch}
+.hero__cta{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
+.trust{list-style:none;padding:0;margin:16px 0 0;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+
+/* Sections */
+.section{padding:58px 0}
+.section--alt{
+  background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,0));
+  border-top:1px solid rgba(34,42,68,.45);
+  border-bottom:1px solid rgba(34,42,68,.45);
+}
+.section__lead{color:var(--muted); margin-top:8px}
+.grid{display:grid; gap:16px; margin-top:18px}
+.grid--2{grid-template-columns: repeat(2, minmax(0,1fr))}
+@media (min-width: 940px){
+  .grid{grid-template-columns: repeat(3, minmax(0,1fr))}
+  .grid--2{grid-template-columns: repeat(2, minmax(0,1fr))}
+}
+
+/* Cards */
+.card{
+  background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+  border:1px solid rgba(34,42,68,.9);
+  border-radius: var(--radius);
+  padding:18px;
+  box-shadow: var(--shadow);
+}
+.h3{font-size:1.12rem;margin:.2rem 0 .8rem}
+.muted{color:var(--muted)}
+.small{font-size:.92rem}
+.facts{display:grid;gap:10px;margin:0}
+.facts div{display:grid;grid-template-columns: 130px 1fr;gap:10px}
+dt{color:var(--muted)}
+dd{margin:0}
+.list{margin:12px 0 0; padding-left:18px; color:var(--muted)}
+.steps{margin:10px 0 0; padding-left:20px; color:var(--muted)}
+.divider{height:1px;background:rgba(34,42,68,.9); margin:14px 0}
+
+.callout{
+  margin-top:18px;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:14px;
+  padding:18px;
+  border-radius: var(--radius);
+  border:1px solid rgba(34,42,68,.9);
+  background: rgba(16,22,42,.55);
+}
+
+/* Form */
+.form label{display:grid; gap:6px; margin-bottom:12px; color:var(--muted)}
+input, textarea{
+  width:100%;
+  padding:12px;
+  border-radius:14px;
+  border:1px solid rgba(34,42,68,.95);
+  background: rgba(0,0,0,.22);
+  color: var(--text);
+}
+input:focus, textarea:focus{
+  outline:2px solid rgba(240,215,103,.30);
+  border-color: rgba(240,215,103,.55);
+}
+
+/* Buttons */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:12px 16px;
+  border-radius: 14px;
+  border:1px solid rgba(240,215,103,.55);
+  background: linear-gradient(135deg, rgba(240,215,103,.20), rgba(207,214,220,.10));
+  color: var(--text);
+  text-decoration:none;
+  font-weight:800;
+}
+.btn:hover{filter:brightness(1.06)}
+.btn--ghost{border-color: rgba(34,42,68,.95); background: rgba(255,255,255,.03)}
+.btn--small{padding:10px 12px;border-radius:12px}
+
+/* Gallery */
+.gallery{
+  margin-top:18px;
+  display:grid;
+  gap:12px;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+}
+@media (min-width: 720px){ .gallery{grid-template-columns: repeat(3, minmax(0,1fr));} }
+@media (min-width: 1020px){ .gallery{grid-template-columns: repeat(4, minmax(0,1fr));} }
+
+.thumb{
+  border:1px solid rgba(34,42,68,.9);
+  background: rgba(0,0,0,.18);
+  border-radius: 16px;
+  overflow:hidden;
+  padding:0;
+  cursor:pointer;
+  box-shadow: 0 14px 40px rgba(0,0,0,.25);
+}
+.thumb img{
+  width:100%;
+  height:190px;
+  object-fit: cover;
+  display:block;
+  transform: scale(1.01);
+}
+.thumb:hover img{filter:brightness(1.05)}
+
+/* Lightbox */
+.lightbox{
+  position:fixed; inset:0;
+  background: rgba(0,0,0,.75);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:22px;
+  z-index:200;
+}
+.lightbox.is-open{display:flex}
+.lightbox__img{
+  max-width:min(1100px, 96vw);
+  max-height: 86vh;
+  border-radius: 18px;
+  border:1px solid rgba(34,42,68,.9);
+  box-shadow: 0 22px 90px rgba(0,0,0,.55);
+  background:#0b0f1c;
+}
+.lightbox__close{
+  position:absolute;
+  top:14px; right:14px;
+  width:44px; height:44px;
+  border-radius: 14px;
+  border:1px solid rgba(34,42,68,.9);
+  background: rgba(16,22,42,.7);
+  color: var(--text);
+  font-size: 26px;
+  line-height: 1;
+  cursor:pointer;
+}
+
+/* Footer */
+.footer{padding:28px 0;color:var(--muted)}
+.footer__grid{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.footer__links{display:flex;gap:14px}
+
+/* Mobile */
+@media (max-width: 920px){
+  .hero__grid{grid-template-columns:1fr}
+  .nav__toggle{display:inline-flex}
+  .nav__links{
+    display:none;
+    width:100%;
+    padding:10px 0 6px;
+    gap:12px;
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  .nav__links.is-open{display:flex}
+  .callout{flex-direction:column; align-items:flex-start}
+}
